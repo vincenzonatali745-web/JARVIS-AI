@@ -1,0 +1,7 @@
+JARVIS - versione gratuita dimostrativa
+
+Contenuto: interfaccia web, manifest PWA, icone e service worker.
+
+Per pubblicarla gratuitamente: carica i file su un hosting statico con piano gratuito (ad esempio GitHub Pages o Netlify). Per installarla come web app su iPhone serve un indirizzo HTTPS pubblico.
+
+Questa demo non usa API a pagamento e non invia dati a servizi esterni. La voce usa le funzioni del browser quando supportate. Le risposte sono locali e preimpostate: per una vera AI conversazionale servirebbe un servizio AI e potrebbe comportare costi.
