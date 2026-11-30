@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="it">
 <head>
@@ -12,50 +13,156 @@
 <title>J.A.R.V.I.S.</title>
 <style>
 :root{--cyan:#62eaff;--blue:#178bb8;--muted:#8db7c7}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 32%,#123b50 0,#071725 43%,#030912 80%);color:#e5faff;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 32%,#123b50 0,#071725 43%,#030912 80%);color:#e5faff;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 main{max-width:760px;margin:auto;padding:calc(18px + env(safe-area-inset-top)) 18px calc(24px + env(safe-area-inset-bottom))}
-header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #1c5269;padding-bottom:14px;letter-spacing:2px}.brand{font-weight:800;font-size:18px}.status{font-size:10px;color:#75f2ce;border:1px solid #247a70;border-radius:20px;padding:6px 9px;letter-spacing:1px}
+header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #1c5269;padding-bottom:14px;letter-spacing:2px}
+.brand{font-weight:800;font-size:18px}
+.status{font-size:10px;color:#75f2ce;border:1px solid #247a70;border-radius:20px;padding:6px 9px;letter-spacing:1px}
 .small{color:var(--muted);font-size:11px;letter-spacing:2px;text-align:center;margin-top:24px}
-.core-wrap{display:grid;place-items:center;margin:24px auto 16px;height:220px}.core{width:184px;height:184px;border-radius:50%;display:grid;place-items:center;position:relative;background:radial-gradient(circle,#b8fbff 0 3%,#43dfff 5%,#0b6385 17%,#082a40 44%,#06121e 66%);box-shadow:0 0 25px #23cfff,0 0 65px #087ca8,inset 0 0 25px #72efff;animation:pulse 3s ease-in-out infinite}.core:before,.core:after{content:"";position:absolute;border-radius:50%;inset:-13px;border:1px solid #47dfff;box-shadow:0 0 15px #159bc4;animation:spin 12s linear infinite}.core:after{inset:-25px;border-color:#1b789d;transform:rotateX(65deg);animation-duration:18s}.core span{font-size:13px;font-weight:800;letter-spacing:4px;text-shadow:0 0 12px #fff}
-@keyframes pulse{50%{filter:brightness(1.3);transform:scale(1.025)}}@keyframes spin{to{transform:rotate(360deg)}}
-h1{text-align:center;color:var(--cyan);font-size:22px;letter-spacing:5px;margin:6px 0}.subtitle{text-align:center;color:var(--muted);font-size:13px;min-height:40px;line-height:1.5}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:20px 0}.tile,.panel{background:#091b2a;border:1px solid #17445a;border-radius:14px;padding:14px}.tile b{display:block;color:var(--cyan);font-size:18px;margin-top:5px}.tile small,.panel small{color:var(--muted);font-size:10px;letter-spacing:1px}
-.panel{margin-top:12px}.panel h2{font-size:12px;letter-spacing:2px;color:var(--cyan);margin:0 0 12px}
+.core-wrap{display:grid;place-items:center;margin:24px auto 16px;height:220px}
+.core{width:184px;height:184px;border-radius:50%;display:grid;place-items:center;position:relative;background:radial-gradient(circle,#b8fbff 0 3%,#43dfff 5%,#0b6385 17%,#082a40 44%,#06121e 66%);box-shadow:0 0 25px #23cfff,0 0 65px #087ca8,inset 0 0 25px #72efff;animation:pulse 3s ease-in-out infinite}
+.core:before,.core:after{content:"";position:absolute;border-radius:50%;inset:-13px;border:1px solid #47dfff;box-shadow:0 0 15px #159bc4;animation:spin 12s linear infinite}
+.core:after{inset:-25px;border-color:#1b789d;transform:rotateX(65deg);animation-duration:18s}
+.core span{font-size:13px;font-weight:800;letter-spacing:4px;text-shadow:0 0 12px #fff}
+@keyframes pulse{50%{filter:brightness(1.3);transform:scale(1.025)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+h1{text-align:center;color:var(--cyan);font-size:22px;letter-spacing:5px;margin:6px 0}
+.subtitle{text-align:center;color:var(--muted);font-size:13px;min-height:40px;line-height:1.5}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:20px 0}
+.tile,.panel{background:#091b2a;border:1px solid #17445a;border-radius:14px;padding:14px}
+.tile b{display:block;color:var(--cyan);font-size:18px;margin-top:5px}
+.tile small,.panel small{color:var(--muted);font-size:10px;letter-spacing:1px}
+.panel{margin-top:12px}
+.panel h2{font-size:12px;letter-spacing:2px;color:var(--cyan);margin:0 0 12px}
 input{width:100%;padding:14px;border:1px solid #23617b;border-radius:10px;background:#04111d;color:#e5faff;font-size:16px;outline:none}
-.actions{display:flex;gap:9px;margin-top:9px}button{border:1px solid #2384a8;background:#0b3850;color:#eaffff;border-radius:10px;padding:12px 14px;font-weight:700;font-size:14px}button.primary{background:linear-gradient(120deg,#087da4,#07506f);flex:1}button:active{opacity:.75}
-#answer{color:#d5f5ff;line-height:1.5;font-size:14px;min-height:42px}.log{font:12px ui-monospace,monospace;color:#8bb6c7;line-height:1.8}
+.actions{display:flex;gap:9px;margin-top:9px}
+button{border:1px solid #2384a8;background:#0b3850;color:#eaffff;border-radius:10px;padding:12px 14px;font-weight:700;font-size:14px}
+button.primary{background:linear-gradient(120deg,#087da4,#07506f);flex:1}
+button:active{opacity:.75}
+button:disabled{opacity:.5}
+#answer{color:#d5f5ff;line-height:1.5;font-size:14px;min-height:42px}
+.log{font:12px ui-monospace,monospace;color:#8bb6c7;line-height:1.8;white-space:pre-wrap}
 footer{text-align:center;color:#537f91;font-size:10px;letter-spacing:1px;margin:22px 0}
 </style>
 </head>
-<body><main>
+<body>
+<main>
 <header><div class="brand">◈ J.A.R.V.I.S.</div><div class="status">● SISTEMA ONLINE</div></header>
 <div class="small">JUST A RATHER VERY INTELLIGENT SYSTEM</div>
 <div class="core-wrap"><div class="core"><span>JARVIS</span></div></div>
 <h1>BUONGIORNO, SIGNORE</h1>
-<div class="subtitle" id="subtitle">Tutti i moduli locali sono pronti. In attesa di istruzioni.</div>
+<div class="subtitle" id="subtitle">Sistema pronto. In attesa di istruzioni.</div>
 <div class="grid">
 <div class="tile"><small>NUCLEO</small><b>ATTIVO</b></div>
 <div class="tile"><small>MODALITÀ</small><b id="mode">STANDBY</b></div>
 </div>
-<section class="panel"><h2>TERMINALE COMANDI</h2>
+<section class="panel">
+<h2>TERMINALE COMANDI</h2>
 <input id="cmd" placeholder="Scrivi un comando..." autocomplete="off">
-<div class="actions"><button class="primary" id="send">Esegui comando</button><button id="mic" aria-label="Microfono">🎙</button></div>
-<p id="answer">Sono pronto. Prova: “che cosa sai fare?”</p></section>
-<section class="panel"><h2>REGISTRO DI SISTEMA</h2><div class="log" id="log">18:00 — Interfaccia avviata<br>18:00 — Moduli grafici online<br>18:00 — Modalità locale gratuita</div></section>
-<footer>J.A.R.V.I.S. · INTERFACCIA DIMOSTRATIVA LOCALE</footer>
+<div class="actions">
+<button class="primary" id="send">Esegui comando</button>
+<button id="mic" aria-label="Microfono">🎙</button>
+</div>
+<p id="answer">Sono pronto. Chiedimi qualcosa.</p>
+</section>
+<section class="panel">
+<h2>REGISTRO DI SISTEMA</h2>
+<div class="log" id="log">Interfaccia avviata
+Collegamento AI configurato
+In attesa del primo comando</div>
+</section>
+<footer>J.A.R.V.I.S. · SISTEMA AI</footer>
 </main>
 <script>
 const $=id=>document.getElementById(id);
-function reply(text){$("answer").textContent=text;$("subtitle").textContent=text;$("mode").textContent="ATTIVO";$("log").innerHTML+=`<br>— Comando: ${$("cmd").value.replace(/[&<>"]/g,"")||"voce"}`;}
-function run(){let q=$("cmd").value.trim().toLowerCase();if(!q)return;let a;
-if(q.includes("ciao")||q.includes("ehi"))a="Salve, signore. JARVIS è operativo e pronto ad assisterla.";
-else if(q.includes("ora")||q.includes("orario"))a="L'ora indicata dal suo iPhone è "+new Date().toLocaleTimeString("it-IT",{hour:"2-digit",minute:"2-digit"})+".";
-else if(q.includes("data")||q.includes("giorno"))a="Oggi è "+new Date().toLocaleDateString("it-IT",{weekday:"long",day:"numeric",month:"long",year:"numeric"})+".";
-else if(q.includes("sai fare")||q.includes("aiuto")||q.includes("comandi"))a="Posso salutarti, indicarti data e ora e leggere le risposte ad alta voce. Questa versione funziona senza abbonamenti e senza collegamento a un servizio AI.";
-else if(q.includes("spegni")||q.includes("standby")){a="Modalità standby simulata. L'interfaccia resta attiva.";$("mode").textContent="STANDBY";}
-else a="Ho ricevuto il comando. Questa versione gratuita è una demo locale: non è ancora collegata a un modello di intelligenza artificiale né ai dispositivi del telefono.";
-reply(a);if("speechSynthesis"in window){speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(a));}$("cmd").value="";}
-$("send").addEventListener("click",run);$("cmd").addEventListener("keydown",e=>{if(e.key==="Enter")run()});
-$("mic").addEventListener("click",()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){reply("Il riconoscimento vocale non è disponibile in questo browser. Puoi usare la tastiera.");return;}const r=new SR();r.lang="it-IT";r.onstart=()=>$("mode").textContent="ASCOLTO";r.onresult=e=>{$("cmd").value=e.results[0][0].transcript;run()};r.onerror=()=>reply("Non sono riuscito a riconoscere la voce. Riprova o usa la tastiera.");r.onend=()=>$("mode").textContent="STANDBY";r.start();});
-if("serviceWorker"in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
-</script></body></html>
+const WORKER_URL="https://jarvis-ai-brain.vincenzonatali745.workers.dev/";
+
+function addLog(message){
+  $("log").textContent += "\n— " + message;
+}
+
+function speak(text){
+  if("speechSynthesis" in window){
+    speechSynthesis.cancel();
+    const utterance=new SpeechSynthesisUtterance(text);
+    utterance.lang="it-IT";
+    speechSynthesis.speak(utterance);
+  }
+}
+
+function showReply(text){
+  $("answer").textContent=text;
+  $("subtitle").textContent=text;
+  $("mode").textContent="ATTIVO";
+  addLog("Risposta ricevuta");
+}
+
+async function run(){
+  const message=$("cmd").value.trim();
+  if(!message)return;
+
+  $("send").disabled=true;
+  $("mode").textContent="ELABORAZIONE";
+  $("answer").textContent="Un momento, signore. Sto elaborando la richiesta...";
+  $("subtitle").textContent="Connessione al cervello AI in corso...";
+  addLog("Comando inviato");
+
+  try{
+    const response=await fetch(WORKER_URL,{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({message:message})
+    });
+
+    const data=await response.json();
+
+    if(!response.ok){
+      throw new Error(data.error||"Errore del server: "+response.status);
+    }
+
+    if(!data.reply){
+      throw new Error("Il server non ha restituito una risposta.");
+    }
+
+    showReply(data.reply);
+    speak(data.reply);
+  }catch(error){
+    console.error(error);
+    showReply("Mi dispiace, signore. Non riesco a collegarmi al cervello AI. Verificheremo la connessione. Dettaglio: "+error.message);
+  }finally{
+    $("send").disabled=false;
+    $("cmd").value="";
+    $("cmd").focus();
+  }
+}
+
+$("send").addEventListener("click",run);
+$("cmd").addEventListener("keydown",event=>{
+  if(event.key==="Enter")run();
+});
+
+$("mic").addEventListener("click",()=>{
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){
+    showReply("Il riconoscimento vocale non è disponibile in questo browser. Puoi usare la tastiera.");
+    return;
+  }
+  const recognition=new SR();
+  recognition.lang="it-IT";
+  recognition.onstart=()=>$("mode").textContent="ASCOLTO";
+  recognition.onresult=event=>{
+    $("cmd").value=event.results[0][0].transcript;
+    run();
+  };
+  recognition.onerror=()=>showReply("Non sono riuscito a riconoscere la voce. Riprova.");
+  recognition.onend=()=>$("mode").textContent="STANDBY";
+  recognition.start();
+});
+
+if("serviceWorker" in navigator && location.protocol.startsWith("http")){
+  navigator.serviceWorker.register("./sw.js").catch(()=>{});
+}
+</script>
+</body>
+</html>
